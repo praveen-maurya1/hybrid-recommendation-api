@@ -2,10 +2,15 @@ import logging
 import logging.config
 from pathlib import Path
 
+from app.core.config import settings
+
+
 LOG_DIR = Path("logs")
 LOG_DIR.mkdir(exist_ok=True)
 
 LOG_FILE = LOG_DIR / "app.log"
+
+LOG_LEVEL = settings.LOG_LEVEL.upper()
 
 LOGGING_CONFIG = {
     "version": 1,
@@ -24,7 +29,7 @@ LOGGING_CONFIG = {
         "console": {
             "class": "logging.StreamHandler",
             "formatter": "standard",
-            "level": "INFO"
+            "level": LOG_LEVEL
         },
 
         "file": {
@@ -34,13 +39,13 @@ LOGGING_CONFIG = {
             "backupCount": 3,
             "encoding": "utf-8",
             "formatter": "standard",
-            "level": "INFO"
+            "level": LOG_LEVEL
         }
     },
 
     "root": {
         "handlers": ["console", "file"],
-        "level": "INFO"
+        "level": LOG_LEVEL
     }
 }
 
