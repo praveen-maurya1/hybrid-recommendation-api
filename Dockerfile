@@ -6,10 +6,8 @@ FROM python:3.12-slim AS builder
 WORKDIR /build
 
 COPY requirements-prod.txt .
-COPY wheelhouse-prod/ ./wheelhouse-prod/
 
-RUN pip install --no-cache-dir --no-index \
-    --find-links=./wheelhouse-prod \
+RUN pip install --no-cache-dir \
     --prefix=/install \
     -r requirements-prod.txt
 
