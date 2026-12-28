@@ -8,6 +8,10 @@ from app.ml.model_loader import recommendation_model
 from app.core.logging import setup_logging
 import logging
 from fastapi.responses import JSONResponse
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+
+from app.core.rate_limiter import limiter
 
 setup_logging()
 
@@ -50,7 +54,11 @@ app = FastAPI(
         },
     ],
 )
-
+app.state.limiter = limiter
+app.add_exception_handler(
+    RateLimitExceeded,
+    _rate_limit_exceeded_handler
+)
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):

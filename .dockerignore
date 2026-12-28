@@ -1,0 +1,35 @@
+﻿# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Git
+.git
+.gitignore
+
+# Python environments and cache
+hybridEnv/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Logs and tests
+logs/
+tests/
+scripts/
+
+# Database backups and migration previews
+database_*.dump
+database_*.sql
+baseline_preview.sql
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local wheel download tests
+wheel-test/

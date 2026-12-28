@@ -21,3 +21,13 @@ logs/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local database backups and migration previews
+database_schema_backup.sql
+database_full_backup.dump
+baseline_preview.sql
+# Docker dependency files
+wheelhouse/
+wheelhouse-prod/
+wheel-test/
+.env.docker
