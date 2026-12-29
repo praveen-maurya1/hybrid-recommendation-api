@@ -31,3 +31,5 @@ wheelhouse/
 wheelhouse-prod/
 wheel-test/
 .env.docker
+# Database backups
+*.dump

@@ -5,11 +5,9 @@ from fastapi import HTTPException
 # from app.ml.content_based import content_based_recommendation_system
 from app.ml.content_based import (
     content_based_recommendation_system,
-    dynamic_content_based_recommendation_system
+    dynamic_content_based_recommendation_system,
 )
-from app.ml.dynamic_hybrid import (
-    dynamic_hybrid_recommendation_system
-)
+from app.ml.dynamic_hybrid import dynamic_hybrid_recommendation_system
 from app.ml.collaborative import collaborative_recommendation_system
 
 from app.ml.hybrid import hybrid_recommendation_system
@@ -85,7 +83,7 @@ def get_content_recommendations(
             item_name,
             top_n,
         )
-        result = content_based_recommendation_system(model, item_name, top_n)
+        result = dynamic_content_based_recommendation_system(model, item_name, top_n)
         logger.info("Content recommendation completed | results=%s", len(result))
         return build_recommendation_response(result, "content", item_name=item_name)
 
@@ -141,8 +139,12 @@ def get_hybrid_recommendations(
             item_name,
             top_n,
         )
-        result = hybrid_recommendation_system(
-            model, user_id, item_name, top_n, content_weight
+        result = dynamic_hybrid_recommendation_system(
+            model=model,
+            target_user_id=user_id,
+            item_name=item_name,
+            top_n=top_n,
+            content_weight=content_weight,
         )
         logger.info(
             "Hybrid recommendation completed | user_id=%s | results=%s",
@@ -170,9 +172,9 @@ def get_hybrid_recommendations(
         )
         raise
 
+
 def get_dynamic_content_recommendations(
     model: RecommendationModel,
-    db,
     item_name: str,
     top_n: int = 10,
 ):
@@ -184,7 +186,7 @@ def get_dynamic_content_recommendations(
         )
 
         # Fetch latest products from PostgreSQL
-        model.load_product_catalog(db)
+        # model.load_product_catalog(db)
 
         result = dynamic_content_based_recommendation_system(
             model=model,
@@ -221,7 +223,6 @@ def get_dynamic_content_recommendations(
 
 def get_dynamic_hybrid_recommendations(
     model: RecommendationModel,
-    db,
     user_id: int,
     item_name: str,
     top_n: int = 10,
@@ -235,9 +236,6 @@ def get_dynamic_hybrid_recommendations(
             item_name,
             top_n,
         )
-
-        # Fetch latest products from PostgreSQL
-        model.load_product_catalog(db)
 
         result = dynamic_hybrid_recommendation_system(
             model=model,

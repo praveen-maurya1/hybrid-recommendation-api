@@ -12,21 +12,35 @@ from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
 from app.core.rate_limiter import limiter
-
+from app.database import SessionLocal
 setup_logging()
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
-    # Load ML models during startup
+    # 1. Load ML artifacts
     recommendation_model.load()
 
+    # 2. Load dynamic product catalog
+    db = SessionLocal()
+
+    try:
+        recommendation_model.load_product_catalog(db)
+    finally:
+        db.close()
+
+    # 3. Make model available to API
     app.state.recommendation_model = recommendation_model
+
+    logger.info(
+        "Recommendation system initialized | products=%s",
+        len(recommendation_model.product_catalog)
+    )
 
     yield
 
-    # Cleanup during shutdown
+    # 4. Cleanup
     app.state.recommendation_model = None
 
 
@@ -43,13 +57,6 @@ app = FastAPI(
             "description": (
                 "Content-Based, User-Based Collaborative Filtering "
                 "and Hybrid Recommendation endpoints."
-            ),
-        },
-        {
-            "name": "Dynamic Recommendations",
-            "description": (
-                "Recommendations using the live PostgreSQL product catalog. "
-                "New products can be included without full model retraining."
             ),
         },
     ],
