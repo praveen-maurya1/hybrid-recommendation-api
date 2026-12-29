@@ -33,3 +33,6 @@ Thumbs.db
 
 # Local wheel download tests
 wheel-test/
+# GitHub and Docker files
+.github/
+Dockerfile.dev
