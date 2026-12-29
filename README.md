@@ -227,6 +227,16 @@ The API is deployed on Render.
 
 Live deployment: [hybrid-recommendation-api.onrender.com](https://hybrid-recommendation-api.onrender.com/)
 
+## Docker Image
+
+Docker Hub: [hybrid-recommendation-api](https://hub.docker.com/r/praveenmaurya1/hybrid-recommendation-api)
+
+Pull image:
+
+```bash
+docker pull praveenmaurya1/hybrid-recommendation-api:1.5
+```
+
 ## Future Improvements
 
 - Distributed catalog synchronization for multiple application workers.
